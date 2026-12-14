@@ -65,7 +65,28 @@
         <div class="secret">
             // Тут скоро появится наш бот-клонище
         </div>
-    </div>
+    </div><button id="botBtn" style="position: fixed; bottom: 80px; right: 20px; background: rgba(0, 210, 255, 0.4); border: 2px solid #00d2ff; color: #fff; padding: 10px 15px; border-radius: 25px; cursor: pointer; z-index: 9999; font-family: sans-serif; font-size: 14px; box-shadow: 0 0 15px #00d2ff;">
+    🤖 Бот
+</button>
+
+<div id="botMessage" style="position: fixed; bottom: 140px; right: 20px; background: #0a1c3a; border: 1px solid #00d2ff; color: #fff; padding: 15px; border-radius: 15px; width: 250px; display: none; z-index: 9999; font-family: sans-serif; font-size: 14px; box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);">
+    Я так рад Вас видеть! 🎉 Показывать что-то большее я буду чуть позже, а пока просто на связи.
+</div>
+
+<script>
+    const botBtn = document.getElementById('botBtn');
+    const botMsg = document.getElementById('botMessage');
+    
+    botBtn.addEventListener('click', () => {
+        if (botMsg.style.display === 'none') {
+            botMsg.style.display = 'block';
+            botBtn.textContent = '🤖 Закрыть';
+        } else {
+            botMsg.style.display = 'none';
+            botBtn.textContent = '🤖 Бот';
+        }
+    });
+</script>
 
 </body>
 </html>
