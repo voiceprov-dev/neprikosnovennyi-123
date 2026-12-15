@@ -89,7 +89,7 @@
     <p>Всё получится.</p>
     <img src="IMG_20261213_110743_222.jpg" alt="Новогодняя композиция" class="main-photo">
     <br>
-    <a href="https://vk.ru" class="btn" target="_blank">Вступить в группу</a>
+    <a href="https://vk.ru/club244064504" class="btn" target="_blank">Вступить в группу</a>
   </div>
 
   <h2 class="gallery-title">Мои работы</h2>
@@ -99,19 +99,19 @@
   </div>
 
   <button id="botBtn" style="position: fixed; bottom: 25px; right: 20px; background: rgba(0, 210, 255, 0.25); backdrop-filter: blur(5px); border: 2px solid #00d2ff; color: #fff; padding: 14px 20px; border-radius: 30px; cursor: pointer; z-index: 9999; font-family: sans-serif; font-size: 16px; font-weight: bold; box-shadow: 0 0 20px #00d2ff; transition: left 0.5s ease-out, top 0.5s ease-out;">
-    🤖 Помощник
+     Помощник
   </button>
 
   <div id="botMessage" style="position: fixed; bottom: 90px; right: 20px; left: 20px; max-width: 320px; margin: 0 auto; background: rgba(10, 28, 58, 0.95); border: 1px solid #00d2ff; color: #fff; padding: 18px; border-radius: 18px; display: none; z-index: 9999; font-family: sans-serif; font-size: 14px; box-shadow: 0 0 25px rgba(0, 210, 255, 0.6); text-align: left;">
     <div id="botText" style="margin-bottom: 12px; line-height: 1.4;">
-      Я так рад Вас видеть! 🎉 Чем я могу помочь с выбором композиции?
+      Я так рад Вас видеть! 🎉 Чем могу помочь с выбором композиции?
     </div>
     
     <div style="display: flex; flex-direction: column; gap: 8px;">
       <button onclick="botReply('price')" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">💰 Узнать стоимость и сроки</button>
       <button onclick="botReply('delivery')" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">🚚 Как забрать / доставка</button>
       <button onclick="botFirework()" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">✨ Запустить неоновый салют</button>
-      <a href="https://vk.ru" target="_blank" style="background: #4CAF50; color: #fff; padding: 10px 12px; border-radius: 10px; text-align: center; text-decoration: none; font-weight: bold; margin-top: 4px;">💬 Написать мастеру в ВК</a>
+      <a href="https://vk.ru/annakorolewa" target="_blank" style="background: #4CAF50; color: #fff; padding: 10px 12px; border-radius: 10px; text-align: center; text-decoration: none; font-weight: bold; margin-top: 4px;">💬 Написать мастеру в ВК</a>
     </div>
   </div>
 
@@ -197,9 +197,9 @@
 
     function botReply(topic) {
       if (topic === 'price') {
-        botText.innerHTML = '🎄 <b>Стоимость:</b> зависит от размера и наполнения композиции. Изготовление занимает 1–2 дня. Напишите нам в ВК, и мы подберём вариант под ваш бюджет!';
+        botText.innerHTML = '🎄 <b>Стоимость:</b> зависит от размера и наполнения композиции. Напишите нам в ВК, и мы подберём вариант под ваш бюджет!';
       } else if (topic === 'delivery') {
-        botText.innerHTML = '🎁 <b>Получение:</b> возможен самовывоз или бережная доставка по городу. Каждую работу надёжно упаковываем перед отправкой.';
+        botText.innerHTML = '🎁 <b>Получение:</b> возможен самовывоз или бережная доставка. Каждую работу надёжно упаковываем перед отправкой.';
       }
     }
 
