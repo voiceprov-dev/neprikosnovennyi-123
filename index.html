@@ -66,27 +66,88 @@
         
         <div class="secret">
             
-        </div>
-    </div><button id="botBtn" style="position: fixed; bottom: 80px; right: 20px; background: rgba(0, 210, 255, 0.4); border: 2px solid #00d2ff; color: #fff; padding: 10px 15px; border-radius: 25px; cursor: pointer; z-index: 9999; font-family: sans-serif; font-size: 14px; box-shadow: 0 0 15px #00d2ff;">
-     Бот
+       <!-- Обновлённый живой бот -->
+<button id="botBtn" style="position: fixed; bottom: 80px; right: 20px; background: rgba(0, 210, 255, 0.25); backdrop-filter: blur(5px); border: 2px solid #00d2ff; color: #fff; padding: 14px 20px; border-radius: 30px; cursor: pointer; z-index: 9999; font-family: sans-serif; font-size: 16px; font-weight: bold; box-shadow: 0 0 20px #00d2ff; transition: left 0.6s ease-out, top 0.6s ease-out, transform 0.2s;">
+  🤖 Помощник
 </button>
 
-<div id="botMessage" style="position: fixed; bottom: 140px; right: 20px; background: #0a1c3a; border: 1px solid #00d2ff; color: #fff; padding: 15px; border-radius: 15px; width: 250px; display: none; z-index: 9999; font-family: sans-serif; font-size: 14px; box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);">
-    Я так рад Вас видеть! 🎉 Показывать что-то большее я буду чуть позже, а пока просто на связи.
+<div id="botMessage" style="position: fixed; bottom: 145px; right: 20px; left: 20px; max-width: 320px; margin: 0 auto; background: rgba(10, 28, 58, 0.95); border: 1px solid #00d2ff; color: #fff; padding: 18px; border-radius: 18px; display: none; z-index: 9999; font-family: sans-serif; font-size: 14px; box-shadow: 0 0 25px rgba(0, 210, 255, 0.6); text-align: left;">
+  <div id="botText" style="margin-bottom: 12px; line-height: 1.4;">
+    Я так рад Вас видеть! 🎉 Чем я могу помочь с выбором композиции?
+  </div>
+  
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <button onclick="botReply('price')" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">💰 Узнать стоимость и сроки</button>
+    <button onclick="botReply('delivery')" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">🚚 Как забрать / доставка</button>
+    <button onclick="botFirework()" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">✨ Запустить неоновый салют</button>
+    <a href="https://vk.ru" target="_blank" style="background: #4CAF50; color: #fff; padding: 10px 12px; border-radius: 10px; text-align: center; text-decoration: none; font-weight: bold; margin-top: 4px;">💬 Написать мастеру в ВК</a>
+  </div>
 </div>
 
 <script>
-    const botBtn = document.getElementById('botBtn');
-    const botMsg = document.getElementById('botMessage');
-    
-    botBtn.addEventListener('click', () => {
-        if (botMsg.style.display === 'none') {
-            botMsg.style.display = 'block';
-            botBtn.textContent = 'Закрыть';
-        } else {
-            botMsg.style.display = 'none';
-            botBtn.textContent = ' Бот';
-        }
+  const botBtn = document.getElementById('botBtn');
+  const botMsg = document.getElementById('botMessage');
+  const botText = document.getElementById('botText');
+
+  // Открытие и закрытие меню бота
+  botBtn.addEventListener('click', (e) => {
+    e.stopPropagation(); // чтобы клик по кнопке не двигал её в сторону
+    if (botMsg.style.display === 'none' || botMsg.style.display === '') {
+      botMsg.style.display = 'block';
+      botBtn.textContent = '✕ Закрыть';
+    } else {
+      botMsg.style.display = 'none';
+      botBtn.textContent = '🤖 Помощник';
+    }
+  });
+
+  // Движение бота за касанием пальца по экрану
+  document.addEventListener('touchmove', (e) => {
+    if (botMsg.style.display === 'block') return; // не убегаем, пока открыто меню
+    const touch = e.touches[0];
+    moveBotTo(touch.clientX, touch.clientY);
+  }, { passive: true });
+
+  document.addEventListener('click', (e) => {
+    if (botMsg.style.display === 'block' || botMsg.contains(e.target)) return;
+    moveBotTo(e.clientX, e.clientY);
+  });
+
+  function moveBotTo(x, y) {
+    // Ограничиваем координаты, чтобы бот не уходил за края экрана
+    const maxX = window.innerWidth - botBtn.offsetWidth - 15;
+    const maxY = window.innerHeight - botBtn.offsetHeight - 15;
+    const targetX = Math.min(Math.max(15, x - botBtn.offsetWidth / 2), maxX);
+    const targetY = Math.min(Math.max(15, y + 30), maxY); // плывёт чуть ниже пальца
+
+    botBtn.style.right = 'auto';
+    botBtn.style.bottom = 'auto';
+    botBtn.style.left = targetX + 'px';
+    botBtn.style.top = targetY + 'px';
+  }
+
+  // Ответы бота на кнопки
+  function botReply(topic) {
+    if (topic === 'price') {
+      botText.innerHTML = '🎄 <b>Стоимость:</b> зависит от размера и наполнения композиции. Изготовление занимает 1–2 дня. Напишите нам в ВК, и мы подберём вариант под ваш бюджет!';
+    } else if (topic === 'delivery') {
+      botText.innerHTML = '🎁 <b>Получение:</b> возможен самовывоз или бережная доставка по городу. Каждую работу надёжно упаковываем перед отправкой.';
+    }
+  }
+
+  // Праздничный салют из искр
+  function botFirework() {
+    botText.innerHTML = '✨ Ловите порцию новогоднего волшебства!';
+    for (let i = 0; i < 35; i++) {
+      setTimeout(() => {
+        const rx = Math.random() * window.innerWidth;
+        const ry = Math.random() * window.innerHeight;
+        if (typeof createSparkle === 'function') createSparkle(rx, ry);
+      }, i * 40);
+    }
+  }
+</script>
+
     });
 </script>
   <!-- Сюда вставляем галерею (внутри body) -->
