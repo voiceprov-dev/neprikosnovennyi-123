@@ -158,10 +158,14 @@
       if (botMsg.style.display === 'none' || botMsg.style.display === '') {
         botMsg.style.display = 'block';
         botBtn.textContent = '✕ Закрыть';
-        botBtn.style.zIndex = '10001';
+        botBtn.style.zIndex = '10001';        botBtn.style.left = 'auto';
+        botBtn.style.top = 'auto';
+        botBtn.style.right = '20px';
+        botBtn.style.bottom = '25px';
+
       } else {
         botMsg.style.display = 'none';
-        botBtn.textContent = '🤖 Помощник';
+        botBtn.textContent = ' Помощник';
         botBtn.style.zIndex = '9999';
       }
     });
