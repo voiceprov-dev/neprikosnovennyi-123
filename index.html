@@ -125,33 +125,71 @@
             setTimeout(() => createSparkle(e.clientX, e.clientY), i * 30);
         }
     });
-
-</style><h2 style="color: #4CAF50; margin-top: 30px;">Мои работы</h2>
-<div class="gallery">
+  <!-- Сюда вставляем галерею (внутри body) -->
+  <h2 style="color: #4CAF50; margin-top: 30px; text-align: center;">Мои работы</h2>
+  <div class="gallery">
     <img src="IMG_20261213_110743_222.jpg" alt="Ёлка">
     <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?w=400" alt="Цветы">
     <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400" alt="Букет">
-</div>
+  </div>
 
-<style>
+  <style>
     .gallery {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 10px;
-        padding: 15px;
-        max-width: 800px;
-        margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      padding: 15px;
+      max-width: 800px;
+      margin: 0 auto;
     }
     .gallery img {
-        width: 100%;
-        height: 150px;
-        object-fit: cover;
-        border-radius: 15px;
-        border: 2px solid #4CAF50;
-        box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 2px solid #4CAF50;
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
     }
-</body><h2 style="color: #4CAF50; margin-top: 30px;">Мои работы</h2>
-<div class="gallery">
-    <img src="IMG_20261213_110743_222.jpg" alt="Ёлка">
-</div></style></body>
+  </style>
+
+  <!-- А скрипт оставляем в самом конце перед закрытием body -->
+  <script>
+    const core = document.querySelector('.core');
+    if (core) { // Добавлена защита от ошибки, если .core не найден
+      function createSparkle(x, y) {
+        const sparkle = document.createElement('div');
+        sparkle.style.position = 'fixed';
+        sparkle.style.left = x + 'px';
+        sparkle.style.top = y + 'px';
+        sparkle.style.width = '6px';
+        sparkle.style.height = '6px';
+        sparkle.style.background = '#00d2ff';
+        sparkle.style.borderRadius = '50%';
+        sparkle.style.boxShadow = '0 0 10px #00d2ff';
+        sparkle.style.pointerEvents = 'none';
+        sparkle.style.zIndex = '999';
+        sparkle.style.transition = 'all 1s ease-out';
+        document.body.appendChild(sparkle);
+        
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 100 + 50;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        
+        requestAnimationFrame(() => {
+          sparkle.style.transform = `translate(${dx}px, ${dy}px) scale(0)`;
+          sparkle.style.opacity = '0';
+        });
+        setTimeout(() => sparkle.remove(), 1000);
+      }
+
+      core.addEventListener('click', (e) => {
+        for (let i = 0; i < 15; i++) {
+          setTimeout(() => createSparkle(e.clientX, e.clientY), i * 30);
+        }
+      });
+    }
+  </script>
+
+</body>
 </html>
