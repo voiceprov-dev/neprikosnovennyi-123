@@ -1,218 +1,217 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Нетронутый репозиторий</title>
-    <style>
-        body {
-    background-color: #121212;
-    color: #ffffff;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    padding: 20px;
-    text-align: center;
-}
-
-        .container {
-            background-color: #1e1e1e;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            border: 1px solid #333;
-        }
-        h1 {
-            color: #4CAF50; /* Зеленый цвет как у кнопки "Вступить" */
-            margin-bottom: 10px;
-        }
-        p {
-            color: #aaaaaa;
-            margin-bottom: 30px;
-        }
-        .btn {
-            background-color: #4CAF50;
-            color: white;
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 18px;
-            transition: 0.3s;
-            display: inline-block;
-        }
-        .btn:hover {
-            background-color: #45a049;
-            transform: scale(1.05);
-        }
-        .secret {
-            margin-top: 30px;
-            font-size: 12px;
-            color: #444;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="container">
-        <h1>Нетронутый репозиторий</h1>
-        <p>Всё получится.</p>
-       <img src="IMG_20261213_110743_222.jpg" alt="Новогодняя композиция" style="max-width: 100%; border-radius: 15px; margin-bottom: 20px;"> 
-        <!-- Сюда потом вставим ссылку на твою группу ВК -->
-        <a href="https://vk.ru/club244064504" class="btn" target="_blank">Вступить в группу</a>
-        
-        <div class="secret">
-            
-       <!-- Обновлённый живой бот -->
-<button id="botBtn" style="position: fixed; bottom: 80px; right: 20px; background: rgba(0, 210, 255, 0.25); backdrop-filter: blur(5px); border: 2px solid #00d2ff; color: #fff; padding: 14px 20px; border-radius: 30px; cursor: pointer; z-index: 9999; font-family: sans-serif; font-size: 16px; font-weight: bold; box-shadow: 0 0 20px #00d2ff; transition: left 0.6s ease-out, top 0.6s ease-out, transform 0.2s;">
-  🤖 Помощник
-</button>
-
-<div id="botMessage" style="position: fixed; bottom: 145px; right: 20px; left: 20px; max-width: 320px; margin: 0 auto; background: rgba(10, 28, 58, 0.95); border: 1px solid #00d2ff; color: #fff; padding: 18px; border-radius: 18px; display: none; z-index: 9999; font-family: sans-serif; font-size: 14px; box-shadow: 0 0 25px rgba(0, 210, 255, 0.6); text-align: left;">
-  <div id="botText" style="margin-bottom: 12px; line-height: 1.4;">
-    Я так рад Вас видеть!Чем  могу помочь с выбором композиции?
-  </div>
-  
-  <div style="display: flex; flex-direction: column; gap: 8px;">
-    <button onclick="botReply('price')" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">💰 Узнать стоимость и сроки</button>
-    <button onclick="botReply('delivery')" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">🚚 Как забрать / доставка</button>
-    <button onclick="botFirework()" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">✨ Запустить неоновый салют</button>
-    <a href="https://m.vk.ru/annakorolewa" target="_blank" style="background: #4CAF50; color: #fff; padding: 10px 12px; border-radius: 10px; text-align: center; text-decoration: none; font-weight: bold; margin-top: 4px;">💬 Написать мастеру в ВК</a>
-  </div>
-</div>
-
-<script>
-  const botBtn = document.getElementById('botBtn');
-  const botMsg = document.getElementById('botMessage');
-  const botText = document.getElementById('botText');
-
-  // Открытие и закрытие меню бота
-  botBtn.addEventListener('click', (e) => {
-    e.stopPropagation(); // чтобы клик по кнопке не двигал её в сторону
-    if (botMsg.style.display === 'none' || botMsg.style.display === '') {
-      botMsg.style.display = 'block';
-      botBtn.textContent = '✕ Закрыть';
-    } else {
-      botMsg.style.display = 'none';
-      botBtn.textContent = '🤖 Помощник';
-    }
-  });
-
-  // Движение бота за касанием пальца по экрану
-  document.addEventListener('touchmove', (e) => {
-    if (botMsg.style.display === 'block') return; // не убегаем, пока открыто меню
-    const touch = e.touches[0];
-    moveBotTo(touch.clientX, touch.clientY);
-  }, { passive: true });
-
-  document.addEventListener('click', (e) => {
-    if (botMsg.style.display === 'block' || botMsg.contains(e.target)) return;
-    moveBotTo(e.clientX, e.clientY);
-  });
-
-  function moveBotTo(x, y) {
-    // Ограничиваем координаты, чтобы бот не уходил за края экрана
-    const maxX = window.innerWidth - botBtn.offsetWidth - 15;
-    const maxY = window.innerHeight - botBtn.offsetHeight - 15;
-    const targetX = Math.min(Math.max(15, x - botBtn.offsetWidth / 2), maxX);
-    const targetY = Math.min(Math.max(15, y + 30), maxY); // плывёт чуть ниже пальца
-
-    botBtn.style.right = 'auto';
-    botBtn.style.bottom = 'auto';
-    botBtn.style.left = targetX + 'px';
-    botBtn.style.top = targetY + 'px';
-  }
-
-  // Ответы бота на кнопки
-  function botReply(topic) {
-    if (topic === 'price') {
-      botText.innerHTML = '🎄 <b>Стоимость:</b> зависит от размера и наполнения композиции. Изготовление занимает 1–2 дня. Напишите нам в ВК, и мы подберём вариант под ваш бюджет!';
-    } else if (topic === 'delivery') {
-      botText.innerHTML = '🎁 <b>Получение:</b> возможен самовывоз или бережная доставка по городу. Каждую работу надёжно упаковываем перед отправкой.';
-    }
-  }
-
-  // Праздничный салют из искр
-  function botFirework() {
-    botText.innerHTML = '✨ Ловите порцию новогоднего волшебства!';
-    for (let i = 0; i < 35; i++) {
-      setTimeout(() => {
-        const rx = Math.random() * window.innerWidth;
-        const ry = Math.random() * window.innerHeight;
-        if (typeof createSparkle === 'function') createSparkle(rx, ry);
-      }, i * 40);
-    }
-  }
-</script>
-
-    });
-</script>
-  <!-- Сюда вставляем галерею (внутри body) -->
-  <h2 style="color: #4CAF50; margin-top: 30px; text-align: center;">Мои работы</h2>
-  <div class="gallery">
-    <img src="IMG_20261213_110743_222.jpg" alt="Ёлка">
-    <img src="deepseek_20261212_1be6a8.png" alt="Новогодняя композиция">
-
-  </div>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нетронутый репозиторий</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .container {
+      background-color: #1e1e1e;
+      padding: 25px 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      border: 1px solid #333;
+      width: 100%;
+      max-width: 450px;
+    }
+    h1 {
+      color: #4CAF50;
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+    p {
+      color: #aaaaaa;
+      margin-bottom: 20px;
+    }
+    .main-photo {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 18px;
+      transition: 0.3s;
+      display: inline-block;
+    }
+    .btn:hover {
+      background-color: #45a049;
+      transform: scale(1.05);
+    }
+    .gallery-title {
+      color: #4CAF50;
+      margin-top: 35px;
+      margin-bottom: 15px;
+    }
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
-      padding: 15px;
-      max-width: 800px;
-      margin: 0 auto;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 450px;
     }
     .gallery img {
       width: 100%;
-      height: 150px;
+      height: 160px;
       object-fit: cover;
       border-radius: 15px;
       border: 2px solid #4CAF50;
       box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
     }
   </style>
+</head>
+<body>
 
-  <!-- А скрипт оставляем в самом конце перед закрытием body -->
+  <div class="container">
+    <h1>Нетронутый репозиторий</h1>
+    <p>Всё получится.</p>
+    <img src="IMG_20261213_110743_222.jpg" alt="Новогодняя композиция" class="main-photo">
+    <br>
+    <a href="https://vk.ru" class="btn" target="_blank">Вступить в группу</a>
+  </div>
+
+  <h2 class="gallery-title">Мои работы</h2>
+  <div class="gallery">
+    <img src="IMG_20261213_110743_222.jpg" alt="Ёлка">
+    <img src="deepseek_20261212_1be6a8.png" alt="Новогодняя композиция">
+  </div>
+
+  <!-- Бот-помощник -->
+  <button id="botBtn" style="position: fixed; bottom: 25px; right: 20px; background: rgba(0, 210, 255, 0.25); backdrop-filter: blur(5px); border: 2px solid #00d2ff; color: #fff; padding: 14px 20px; border-radius: 30px; cursor: pointer; z-index: 9999; font-family: sans-serif; font-size: 16px; font-weight: bold; box-shadow: 0 0 20px #00d2ff; transition: left 0.5s ease-out, top 0.5s ease-out;">
+    🤖 Помощник
+  </button>
+
+  <div id="botMessage" style="position: fixed; bottom: 90px; right: 20px; left: 20px; max-width: 320px; margin: 0 auto; background: rgba(10, 28, 58, 0.95); border: 1px solid #00d2ff; color: #fff; padding: 18px; border-radius: 18px; display: none; z-index: 9999; font-family: sans-serif; font-size: 14px; box-shadow: 0 0 25px rgba(0, 210, 255, 0.6); text-align: left;">
+    <div id="botText" style="margin-bottom: 12px; line-height: 1.4;">
+      Я так рад Вас видеть! 🎉 Чем я могу помочь с выбором композиции?
+    </div>
+    
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <button onclick="botReply('price')" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">💰 Узнать стоимость и сроки</button>
+      <button onclick="botReply('delivery')" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">🚚 Как забрать / доставка</button>
+      <button onclick="botFirework()" style="background: rgba(0, 210, 255, 0.2); border: 1px solid #00d2ff; color: #fff; padding: 8px 12px; border-radius: 10px; text-align: left; cursor: pointer;">✨ Запустить неоновый салют</button>
+      <a href="https://vk.ru" target="_blank" style="background: #4CAF50; color: #fff; padding: 10px 12px; border-radius: 10px; text-align: center; text-decoration: none; font-weight: bold; margin-top: 4px;">💬 Написать мастеру в ВК</a>
+    </div>
+  </div>
+
   <script>
-    const core = document.querySelector('.core');
-    if (core) { // Добавлена защита от ошибки, если .core не найден
-      function createSparkle(x, y) {
-        const sparkle = document.createElement('div');
-        sparkle.style.position = 'fixed';
-        sparkle.style.left = x + 'px';
-        sparkle.style.top = y + 'px';
-        sparkle.style.width = '6px';
-        sparkle.style.height = '6px';
-        sparkle.style.background = '#00d2ff';
-        sparkle.style.borderRadius = '50%';
-        sparkle.style.boxShadow = '0 0 10px #00d2ff';
-        sparkle.style.pointerEvents = 'none';
-        sparkle.style.zIndex = '999';
-        sparkle.style.transition = 'all 1s ease-out';
-        document.body.appendChild(sparkle);
-        
-        const angle = Math.random() * Math.PI * 2;
-        const distance = Math.random() * 100 + 50;
-        const dx = Math.cos(angle) * distance;
-        const dy = Math.sin(angle) * distance;
-        
-        requestAnimationFrame(() => {
-          sparkle.style.transform = `translate(${dx}px, ${dy}px) scale(0)`;
-          sparkle.style.opacity = '0';
-        });
-        setTimeout(() => sparkle.remove(), 1000);
-      }
+    const botBtn = document.getElementById('botBtn');
+    const botMsg = document.getElementById('botMessage');
+    const botText = document.getElementById('botText');
 
-      core.addEventListener('click', (e) => {
-        for (let i = 0; i < 15; i++) {
-          setTimeout(() => createSparkle(e.clientX, e.clientY), i * 30);
-        }
+    // Функция создания неоновой искры (теперь работает всегда)
+    function createSparkle(x, y) {
+      const sparkle = document.createElement('div');
+      sparkle.style.position = 'fixed';
+      sparkle.style.left = x + 'px';
+      sparkle.style.top = y + 'px';
+      sparkle.style.width = '7px';
+      sparkle.style.height = '7px';
+      sparkle.style.background = '#00d2ff';
+      sparkle.style.borderRadius = '50%';
+      sparkle.style.boxShadow = '0 0 12px #00d2ff';
+      sparkle.style.pointerEvents = 'none';
+      sparkle.style.zIndex = '10000';
+      sparkle.style.transition = 'all 1s ease-out';
+      document.body.appendChild(sparkle);
+
+      const angle = Math.random() * Math.PI * 2;
+      const distance = Math.random() * 120 + 50;
+      const dx = Math.cos(angle) * distance;
+      const dy = Math.sin(angle) * distance;
+
+      requestAnimationFrame(() => {
+        sparkle.style.transform = `translate(${dx}px, ${dy}px) scale(0)`;
+        sparkle.style.opacity = '0';
       });
+      setTimeout(() => sparkle.remove(), 1000);
+    }
+
+    // Открытие и закрытие меню бота
+    botBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (botMsg.style.display === 'none' || botMsg.style.display === '') {
+        botMsg.style.display = 'block';
+        botBtn.textContent = '✕ Закрыть';
+      } else {
+        botMsg.style.display = 'none';
+        botBtn.textContent = '🤖 Помощник';
+      }
+    });
+
+    // Движение бота за касанием пальца
+    document.addEventListener('touchstart', (e) => {
+      if (botMsg.style.display === 'block' || e.target === botBtn) return;
+      const touch = e.touches[0];
+      moveBotTo(touch.clientX, touch.clientY);
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if (botMsg.style.display === 'block' || e.target === botBtn) return;
+      const touch = e.touches[0];
+      moveBotTo(touch.clientX, touch.clientY);
+    }, { passive: true });
+
+    document.addEventListener('click', (e) => {
+      if (botMsg.style.display === 'block' || botMsg.contains(e.target) || e.target === botBtn) return;
+      moveBotTo(e.clientX, e.clientY);
+    });
+
+    function moveBotTo(x, y) {
+      const maxX = window.innerWidth - botBtn.offsetWidth - 15;
+      const maxY = window.innerHeight - botBtn.offsetHeight - 15;
+      const targetX = Math.min(Math.max(15, x - botBtn.offsetWidth / 2), maxX);
+      const targetY = Math.min(Math.max(15, y + 35), maxY);
+
+      botBtn.style.right = 'auto';
+      botBtn.style.bottom = 'auto';
+      botBtn.style.left = targetX + 'px';
+      botBtn.style.top = targetY + 'px';
+    }
+
+    // Ответы на кнопки
+    function botReply(topic) {
+      if (topic === 'price') {
+        botText.innerHTML = '🎄 <b>Стоимость:</b> зависит от размера и наполнения композиции. Изготовление занимает 1–2 дня. Напишите нам в ВК, и мы подберём вариант под ваш бюджет!';
+      } else if (topic === 'delivery') {
+        botText.innerHTML = '🎁 <b>Получение:</b> возможен самовывоз или бережная доставка по городу. Каждую работу надёжно упаковываем перед отправкой.';
+      }
+    }
+
+    // Праздничный салют из искр
+    function botFirework() {
+      botText.innerHTML = '✨ Ловите порцию новогоднего волшебства!';
+      for (let i = 0; i < 40; i++) {
+        setTimeout(() => {
+          const rx = Math.random() * window.innerWidth;
+          const ry = Math.random() * window.innerHeight;
+          createSparkle(rx, ry);
+        }, i * 35);
+      }
     }
   </script>
 
